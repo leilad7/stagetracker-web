@@ -31,6 +31,9 @@ const candidatures = [
   }
 ];
 
+
+
+
 /*
 
 export default function Home() {
@@ -54,16 +57,15 @@ export default function Home() {
 
     <table>
       <thead>
-        <tr>
-          <th>Entreprise</th>
-          <th>Statut</th>
-          <th>Date d'envoi</th>
-          <th>Date de relance</th>
+        <tr> 
+          <th> Entreprise</th>
+          <th> Statut </th>
+          <th> Date Envoi</th>
+          <th> Date Relance</th>
         </tr>
       </thead>
-
       <tbody>
-        {candidatures.map((candidature) => (
+        {candidatures.map((candidature)=>(
           <tr key={candidature.id}>
             <td>{candidature.entreprise}</td>
             <td>{candidature.statut}</td>
@@ -75,5 +77,5 @@ export default function Home() {
     </table>
   </div>
 );
-	
+
 }
