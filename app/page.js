@@ -66,12 +66,10 @@ export default function Home() {
       </thead>
       <tbody>
         {candidatures.map((candidature)=>(
-          <tr key={candidature.id}>
-            <td>{candidature.entreprise}</td>
-            <td>{candidature.statut}</td>
-            <td>{candidature.dateEnvoi}</td>
-            <td>{candidature.dateRelance ?? "Aucune relance"}</td>
-          </tr>
+         <CandidatureLigne
+                            key={candidature.id}
+                            candidature={candidature}
+                        />
         ))}
       </tbody>
     </table>
