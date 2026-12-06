@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import CandidatureLigne from "./CandidatureLigne";
 const candidatures = [
   {
     id: 1,
@@ -67,8 +68,8 @@ export default function Home() {
       <tbody>
         {candidatures.map((candidature)=>(
          <CandidatureLigne
-                            key={candidature.id}
-                            candidature={candidature}
+          key={candidature.id}
+          candidature={candidature}
                         />
         ))}
       </tbody>
