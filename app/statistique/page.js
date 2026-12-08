@@ -5,10 +5,11 @@ export default function Statistique() {
     return (
         <div>
             <h1>Statistiques</h1>
+            <a href="/">Accueil</a>
 
     <table>
       <thead>
-        <tr> 
+        <tr>
           <th> Statut </th>
           <th> Nombre </th>
         </tr>

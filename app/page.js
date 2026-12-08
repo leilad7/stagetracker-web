@@ -26,7 +26,7 @@ export default function Home() {
 	return (
   <div>
     <h1>StageTracker</h1>
-
+<a href="/statistique">Stat</a>
     <table>
       <thead>
         <tr> 
