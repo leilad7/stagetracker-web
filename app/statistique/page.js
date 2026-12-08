@@ -1,4 +1,4 @@
-
+import candidatures from "../data.js";
 export default function Statistique() {
     return (
         <div>
