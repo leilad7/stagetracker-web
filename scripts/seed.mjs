@@ -42,7 +42,8 @@ const client=new MongoClient(process.env.MONGODB_URI);
 try {
     await client.connect();
     const collection=client.db("stagetracker").collection("candidatures");
-    
+    await collection.deleteMany({});
+    await collection.insertMany(candidatures);
     console.log("Terminé");
 } finally {
     await client.close();
