@@ -1,7 +1,7 @@
-import candidatures from "../data.js";
-import { compterStatut } from "./stats.js";
-export default function Statistique() {
-    const stats=compterStatut(candidatures);
+import { getCandidatures } from "@/lib/candidatures.js";
+import {compterStatut} from "./stats.js";
+export default async function Statistique() {
+    const stats= await compterStatut();
     return (
         <div>
             <h1>Statistiques</h1>

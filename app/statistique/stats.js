@@ -1,6 +1,8 @@
-import candidatures from "../data.js";
+import { getCandidatures } from "@/lib/candidatures";
 
-export function compterStatut(candis){
+export async function compterStatut(){
+    const resultat=await getCandidatures();
+    const candis=await resultat.json();
     let lstStatut={};
     for(const candidature of candis){
         lstStatut[candidature.statut]=0};
