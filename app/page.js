@@ -1,8 +1,7 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 import CandidatureLigne from "./CandidatureLigne";
-import candidatures from "./data.js";
-
+import { getCandidatures } from "@/lib/candidatures";
 
 
 
@@ -22,7 +21,9 @@ export default function Home() {
 }
 */
 
-export default function Home() {
+export default async function Home() {
+  const resultat=await getCandidatures(); // recupere la response : tableau json + code http
+  const candidatures=await resultat.json(); // prend uniquement tableau
 	return (
   <div>
     <h1>StageTracker</h1>
