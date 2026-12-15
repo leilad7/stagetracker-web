@@ -1,8 +1,7 @@
 import { getCandidatures } from "@/lib/candidatures";
 
 export async function compterStatut(){
-    const resultat=await getCandidatures();
-    const candis=await resultat.json();
+    const candis=await getCandidatures();
     let lstStatut={};
     for(const candidature of candis){
         lstStatut[candidature.statut]=0};

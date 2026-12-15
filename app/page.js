@@ -22,8 +22,8 @@ export default function Home() {
 */
 
 export default async function Home() {
-  const resultat=await getCandidatures(); // recupere la response : tableau json + code http
-  const candidatures=await resultat.json(); // prend uniquement tableau
+  const candidatures=await getCandidatures(); // recupere la response : tableau json + code http
+
 	return (
   <div>
     <h1>StageTracker</h1>
