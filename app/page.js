@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 import CandidatureLigne from "./CandidatureLigne";
 import { getCandidatures } from "@/lib/candidatures";
 
-
+import FormulaireCandidature from "./FormulaireCandidature";
 
 /*
 
@@ -26,6 +26,7 @@ export default async function Home() {
 
 	return (
   <div>
+    <FormulaireCandidature />
     <h1>StageTracker</h1>
 <a href="/statistique">Stat</a>
     <table>
@@ -40,12 +41,14 @@ export default async function Home() {
       <tbody>
         {candidatures.map((candidature)=>(
          <CandidatureLigne
+         
           candidature={candidature}
                         />
         ))}
       </tbody>
     </table>
   </div>
+  
 );
 
 }
