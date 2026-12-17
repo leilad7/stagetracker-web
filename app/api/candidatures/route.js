@@ -2,6 +2,14 @@
 ce fichier crée une url accessible depuis un naviguateur :
 http://localhost:3000/api/candidatures
 on pourra dmd les candidatures au serveur
+
+
+les page.js récupèrent des données depuis mongoDB, construisent du jsx (html) etaaffichent des tableaux.
+elles ont donc pour objectif d'afficher une interface pr les users
+
+mais lles fichiers dans le dossier API recupèrent les candis depuis mongDB et renvoie des données sous forme de réponse http.
+cela permet à d'autres parties de l'appli de récupérer ou modifier les donnees
+si on developpe par ex une version mobile, elle utilisera la même api pour inserer données etc, au lieu de tout redefinir.
 */
 import { getCandidatures } from "@/lib/candidatures";   
 import { STATUTS } from "@/lib/candidatures";

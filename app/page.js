@@ -22,7 +22,7 @@ export default function Home() {
 */
 
 export default async function Home() {
-  const candidatures=await getCandidatures(); // recupere la response : tableau json + code http
+  const candidatures=await getCandidatures(); // recupere un tableau de candidatures
 
 	return (
   <div>
@@ -40,7 +40,6 @@ export default async function Home() {
       <tbody>
         {candidatures.map((candidature)=>(
          <CandidatureLigne
-          key={candidature.id}
           candidature={candidature}
                         />
         ))}

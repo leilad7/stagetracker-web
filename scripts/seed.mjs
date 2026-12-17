@@ -4,7 +4,9 @@ pour le moment, les 4 candidatures vivent dans app/data.js.
 on les copie dans mongodb avec un script jetable 
 */
 
-import {MongoClient} from "mongodb";
+
+import clientPromise from "../lib/mongodb.js";
+
 
 const candidatures=[
     {
@@ -34,13 +36,19 @@ const candidatures=[
     statut: "refus",
     dateEnvoi: "2026-11-20",
     dateRelance: null
+  },
+
+  {
+    id: 5,
+    entreprise: "Carrefour",
+    statut: "entretien",
+    dateEnvoi: "2026-12-17",
+    dateRelance: null
   }
     
 ];
-
-const client=new MongoClient(process.env.MONGODB_URI);
+const client = await clientPromise;
 try {
-    await client.connect();
     const collection=client.db("stagetracker").collection("candidatures");
     await collection.deleteMany({});
     await collection.insertMany(candidatures);
