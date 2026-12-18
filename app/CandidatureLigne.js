@@ -1,7 +1,7 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 import candidatures from "./page.js";
-
+import StatutSelect from "./StatutSelect";
 
 function obtenirCouleur(statut) {
     if (statut==="accepte") {
@@ -24,8 +24,11 @@ export default function CandidatureLigne(props) {
     return (
         <tr>
             <td>{props.candidature.entreprise}</td>
-            <td style={{ color: obtenirCouleur(props.candidature.statut)}}>
-            {props.candidature.statut}
+            <td>
+            <StatutSelect
+        id={props.candidature.id}
+        statut={props.candidature.statut}
+    />
             </td>
             <td>{props.candidature.dateEnvoi}</td>
             <td>{props.candidature.dateRelance ?? "Aucune relance"}</td>
