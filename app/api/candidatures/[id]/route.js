@@ -23,12 +23,22 @@ export async function PATCH(request, { params }) {
         if (!ObjectId.isValid(id)) {throw new Error("Identifiant invalide");
 }
         // TODO 2 : si corps.statut n'est pas dans STATUTS, lancer une erreur
-        if(!ObjectId.isValid(statut)){throw new Error("statut invalide");}
-        const client = await clientPromise;
+        if(!STATUTS.includes(corps.statut)){throw new Error("statut invalide");}
+        const client=await clientPromise;
         const collection = client.db("stagetracker").collection("candidatures");
 
         // TODO 3 : modifier UN document : celui dont _id correspond à l'id reçu,
         //          en changeant seulement son statut
+        //le nouveau statut est envoyé par modifierCandidature(dans le fetch)
+        
+       const resultat=await collection.updateOne({_id: new ObjectId(id)}, {$set: {statut:corps.statut}
+});
+
+if (resultat.matchedCount === 0) {
+    return Response.json(
+        { erreur: "Candidature introuvable" },
+        { status: 404 });}
+
         // TODO 4 : si aucun document ne correspond, répondre 404 avec un message
 
         return Response.json({ id, statut: corps.statut });
@@ -36,3 +46,10 @@ export async function PATCH(request, { params }) {
         return Response.json({ erreur: erreur.message }, { status: 400 });
     }
 }
+
+/*
+pr tester
+$corps = @{ statut = "entretien" } | ConvertTo-Json; Invoke-RestMethod -Uri "http://localhost:3000/api/candidatures/TON_ID" -Method PATCH -ContentType "application/json" -Body $corps
+
+
+*/
