@@ -2,6 +2,7 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import candidatures from "./page.js";
 import StatutSelect from "./StatutSelect";
+import BoutonSupprimer from "./BoutonSupprimer";
 
 function obtenirCouleur(statut) {
     if (statut==="accepte") {
@@ -32,6 +33,7 @@ export default function CandidatureLigne(props) {
             </td>
             <td>{props.candidature.dateEnvoi}</td>
             <td>{props.candidature.dateRelance ?? "Aucune relance"}</td>
+            <BoutonSupprimer id={props.candidature.id} />
         </tr>
     );
 }
