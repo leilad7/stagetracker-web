@@ -53,3 +53,25 @@ $corps = @{ statut = "entretien" } | ConvertTo-Json; Invoke-RestMethod -Uri "htt
 
 
 */
+
+export async function DELETE(request, { params }){
+        const { id }=await params; // c'est comme ecrire params.id,  par ex id=123
+       
+        //si id n'est pas un identifiant valide, lancer une erreur
+        if (!ObjectId.isValid(id)) {return Response.json(
+        { erreur: "Candidature introuvable" },
+        { status: 400 }); }
+        const client=await clientPromise;
+        const collection = client.db("stagetracker").collection("candidatures");
+        const resultat=await collection.deleteOne({_id: new ObjectId(id)} );
+
+        if (resultat.deletedCount === 0) {
+    return Response.json(
+        { erreur: "Aucune candidature n'a été supprimée" },
+        { status: 404 });}
+        else{
+            return Response.json({message: "candidature supprimée"}, { status: 200})
+        }
+        }
+
+    
