@@ -3,6 +3,7 @@ import styles from "./page.module.css";
 import candidatures from "./page.js";
 import StatutSelect from "./StatutSelect";
 import BoutonSupprimer from "./BoutonSupprimer";
+import { estARelancer } from "../lib/relance";
 
 function obtenirCouleur(statut) {
     if (statut==="accepte") {
@@ -22,13 +23,16 @@ function obtenirCouleur(statut) {
 }
 
 export default function CandidatureLigne(props) {
+     const aRelancer = estARelancer(props.candidature);
     return (
         <tr>
+            <tr style={{ backgroundColor: aRelancer ? "#fff3cd" : "transparent" }}></tr>
             <td>{props.candidature.entreprise}</td>
             <td>
             <StatutSelect statut={props.candidature.statut}/></td>
             <td>{props.candidature.dateEnvoi}</td>
             <td>{props.candidature.dateRelance ?? "Aucune relance"}</td>
+            <td>{aRelancer && <strong style={{ color: "#b45309" }}>À relancer</strong>}</td>
             <BoutonSupprimer /></tr>
     );
 }
