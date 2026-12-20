@@ -1,5 +1,6 @@
 import { getCandidatures } from "@/lib/candidatures.js";
 import {compterStatut} from "./stats.js";
+import { estARelancer } from "../lib/relance";
 export default async function Statistique() {
     const stats= await compterStatut();
     return (

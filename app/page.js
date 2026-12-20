@@ -4,6 +4,7 @@ import CandidatureLigne from "./CandidatureLigne";
 import { getCandidatures } from "@/lib/candidatures";
 
 import FormulaireCandidature from "./FormulaireCandidature";
+import { estARelancer } from "../lib/relance";
 
 /*
 
@@ -23,12 +24,23 @@ export default function Home() {
 
 export default async function Home() {
   const candidatures=await getCandidatures(); // recupere un tableau de candidatures
-
+  const nbARelancer = candidatures.filter(estARelancer).length;
 	return (
   <div>
     <FormulaireCandidature />
     <h1>StageTracker</h1>
-<a href="/statistique">Stat</a>
+
+<a href="/ VOIR PAGE DE STATISTIQUES">Stat</a>
+
+{nbARelancer===0 ? (
+    <p>Aucune candidature à relancer</p>
+) : (
+    <p>
+        <strong>
+            {nbARelancer} candidature{nbARelancer>1?"s":""} à relancer
+        </strong>
+    </p>
+)}
     <table>
       <thead>
         <tr> 
