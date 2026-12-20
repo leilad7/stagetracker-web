@@ -26,14 +26,9 @@ export default function CandidatureLigne(props) {
         <tr>
             <td>{props.candidature.entreprise}</td>
             <td>
-            <StatutSelect
-        id={props.candidature.id}
-        statut={props.candidature.statut}
-    />
-            </td>
+            <StatutSelect statut={props.candidature.statut}/></td>
             <td>{props.candidature.dateEnvoi}</td>
             <td>{props.candidature.dateRelance ?? "Aucune relance"}</td>
-            <BoutonSupprimer id={props.candidature.id} />
-        </tr>
+            <BoutonSupprimer /></tr>
     );
 }

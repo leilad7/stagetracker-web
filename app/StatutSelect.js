@@ -8,7 +8,7 @@ export default function StatutSelect({ id, statut }) {
     const router = useRouter();
     const [erreur, setErreur] = useState("");
 
-    async function changer(e) {
+    async function changer(e) { //2 'e 'est un évenement
         // TODO 1 : envoyer un PATCH vers /api/candidatures/${id}
         //          avec le nouveau statut (e.target.value) dans le corps JSON
 
@@ -31,7 +31,7 @@ export default function StatutSelect({ id, statut }) {
     }
     return (
         <>
-            <select value={statut} onChange={changer}>
+            <select value={statut} onChange={changer}> //1 onchange detecte le changement et appelle changer(e)
                 {/* TODO 3 : une <option> par statut de STATUTS (map + key) */}
                 {STATUTS.map((s) => (
     <option value={s} key={s}>

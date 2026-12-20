@@ -10,7 +10,7 @@ export default function BoutonSupprimer({ id, statut }) {
 
     async function supprimer() {
         
-        const response=await fetch(`/api/candidatures/${id}`, { // quand l'user soumet le formulaire, cette ligne déclenche une requête POST vers API
+        const response=await fetch(`/api/candidatures/${id}`, { // quand l'user clique sur le bouton, cette ligne déclenche une requête DELETE vers API
     method: "DELETE",
     headers: {"Content-Type": "application/json"}, //les donnes seront en JSON
     });
