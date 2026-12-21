@@ -48,7 +48,8 @@ export default function FormulaireCandidature() { //composant qui affiche formul
          }
         }
     return (
-        <form onSubmit={envoyer}>
+        <form onSubmit={envoyer}
+            style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center", margin: "16px 0" }}>
             <input
                 type="text"
                 placeholder="Entreprise"
@@ -67,14 +68,15 @@ export default function FormulaireCandidature() { //composant qui affiche formul
         </option>
     ))}
 </select>
-            {/* TODO 4 : un <input type="date"> pour dateEnvoi, sur le même modèle que l'entreprise */}
-            <button type="submit">Ajouter</button>
+            
             {erreur && <p style={{ color: "red" }}>{erreur}</p>}
             <input
     type="date"
     value={dateEnvoi}
     onChange={(e) => setDateEnvoi(e.target.value)}
 />   
+{/* TODO 4 : un <input type="date"> pour dateEnvoi, sur le même modèle que l'entreprise */}
+            <button type="submit">Ajouter</button>
         </form>
     );
 }

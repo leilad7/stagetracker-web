@@ -25,14 +25,16 @@ function obtenirCouleur(statut) {
 export default function CandidatureLigne(props) {
      const aRelancer = estARelancer(props.candidature);
     return (
-        <tr>
-            <tr style={{ backgroundColor: aRelancer ? "#fff3cd" : "transparent" }}></tr>
+        <tr
+             style={{ backgroundColor: aRelancer ? "#fff3cd" : "transparent" }}>
             <td>{props.candidature.entreprise}</td>
             <td>
             <StatutSelect statut={props.candidature.statut}/></td>
             <td>{props.candidature.dateEnvoi}</td>
             <td>{props.candidature.dateRelance ?? "Aucune relance"}</td>
             <td>{aRelancer && <strong style={{ color: "#b45309" }}>À relancer</strong>}</td>
-            <BoutonSupprimer /></tr>
+            <td><BoutonSupprimer id={props.candidature.id} /></td>
+            </tr>
+            
     );
 }

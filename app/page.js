@@ -30,7 +30,7 @@ export default async function Home() {
     <FormulaireCandidature />
     <h1>StageTracker</h1>
 
-<a href="/ VOIR PAGE DE STATISTIQUES">Stat</a>
+<a href="statistique/stats">VOIR PAGE DE STATISTIQUES</a>
 
 {nbARelancer===0 ? (
     <p>Aucune candidature à relancer</p>
