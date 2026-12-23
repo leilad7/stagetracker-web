@@ -2,8 +2,11 @@
 import { useState, useEffect } from "react";
 export default function ChampEntreprise({ entreprise, setEntreprise }) {
 
-    const [suggestions, setSuggestions] = useState([]);
-    const [choisi, setChoisi] = useState(false);
+    const [suggestions, setSuggestions] = useState([]);//contient lst des entreprises proposées par l'api selon ce que l'user tape
+    const [choisi, setChoisi] = useState(false); //indique si l'user a cliqué sur une entreprise proposee (true false)
+//ces usestate permettent de mémoriser des informations dans mon composant
+//on les utilise pour afficher les informations en cas de changement
+
 
     useEffect(() => { //300ms après que l'user ait clique dessus
         if (choisi || entreprise.length < 2) {
@@ -11,11 +14,10 @@ export default function ChampEntreprise({ entreprise, setEntreprise }) {
             return  }
 
         const minuteur = setTimeout(async () => {
-            try {
-                const reponse = await fetch(`/api/entreprises?q=${encodeURIComponent(entreprise)}`);
+            //envoyer requete à l'api
+            try {const reponse = await fetch(`/api/entreprises?q=${encodeURIComponent(entreprise)}`);
                 if (reponse.ok) {
-                    setSuggestions(await reponse.json());
-                } else {
+                    setSuggestions(await reponse.json());  } else {
                     setSuggestions([]);}
             } catch {
                 setSuggestions([]);
